@@ -1,4 +1,3 @@
-
 let myImage;
 let backBtnSize = 50;
 
@@ -106,10 +105,10 @@ function mousePressed() {
 
   // Check if main cupcake was clicked
   if (
-    scaledX >= 235 &&
-    scaledX <= 385 &&
-    scaledY >= 85 &&
-    scaledY <= 235
+    scaledX >= 210 &&
+    scaledX <= 360 &&
+    scaledY >= 70 &&
+    scaledY <= 220
   ) {
     clickPoints = clickPoints + totalPointsToAdd;
     clickTime = millis();
@@ -122,8 +121,8 @@ function mousePressed() {
   if (
     scaledX >= 550 &&
     scaledX <= 570 &&
-    scaledY >= 65 &&
-    scaledY <= 85 &&
+    scaledY >= 85 &&
+    scaledY <= 105 &&
     clickPoints >= pointMultiplierCost
   ) {
     upgradeBoxClicked = true;
@@ -144,8 +143,8 @@ function mousePressed() {
   if (
     scaledX >= 573 &&
     scaledX <= 593 &&
-    scaledY >= 100 &&
-    scaledY <= 120 &&
+    scaledY >= 168 &&
+    scaledY <= 188 &&
     clickPoints >= autoClickerCost
   ) {
     upgradeBox1Clicked = true;
@@ -168,8 +167,8 @@ function mousePressed() {
   if (
     scaledX >= 573 &&
     scaledX <= 593 &&
-    scaledY >= 135 &&
-    scaledY <= 155 &&
+    scaledY >= 251 &&
+    scaledY <= 271 &&
     clickPoints >= flyingCupcakeCost &&
     !flyingCupcakeActive
   ) {
@@ -180,7 +179,7 @@ function mousePressed() {
     // Pay for upgrade
     clickPoints = clickPoints - flyingCupcakeCost;
 
-    // Triple the next purchase price
+    // Double the next purchase price
     flyingCupcakeCost = flyingCupcakeCost * 2;
 
     // Start event
@@ -239,9 +238,9 @@ function draw() {
     imageMode(CORNER);
 
     if (millis() - clickTime < 50) {
-      image(myImage, 225, 75, 170, 170);
+      image(myImage, 200, 60, 170, 170);
     } else {
-      image(myImage, 235, 85, 150, 150);
+      image(myImage, 210, 70, 150, 150);
     }
   }
 
@@ -251,7 +250,7 @@ function draw() {
   text(
     pointUpgradeMultiplier + "x Points (" + pointMultiplierCost + ") -",
     430,
-    68,
+    88,
     110,
     30
   );
@@ -266,7 +265,7 @@ function draw() {
 
   rect(
     560 - (20 * upgradeBoxScale) / 2,
-    75 - (20 * upgradeBoxScale) / 2,
+    95 - (20 * upgradeBoxScale) / 2,
     20 * upgradeBoxScale,
     20 * upgradeBoxScale
   );
@@ -278,9 +277,9 @@ function draw() {
   // Auto Clicker text and box
   fill(0);
   textSize(15);
-  text("+ " + autoClickerAmount + " click per second", 430, 95, 180, 30);
-  text("(" + autoClickerCost + ")", 480, 111, 180, 30);
-  text("-", 561, 102, 180, 30);
+  text("+ " + autoClickerAmount + " click per second", 430, 163, 180, 30);
+  text("(" + autoClickerCost + ")", 480, 179, 180, 30);
+  text("-", 561, 170, 180, 30);
 
   // Auto Clicker upgrade box
   if (upgradeBox1Clicked && millis() - upgradeBox1ClickTime < 2000) {
@@ -292,7 +291,7 @@ function draw() {
 
   rect(
     583 - (20 * upgradeBox1Scale) / 2,
-    110 - (20 * upgradeBox1Scale) / 2,
+    178 - (20 * upgradeBox1Scale) / 2,
     20 * upgradeBox1Scale,
     20 * upgradeBox1Scale
   );
@@ -319,7 +318,7 @@ function draw() {
   text(
     flyingCupcakeText,
     430,
-    130,
+    246,
     145,
     30
   );
@@ -337,7 +336,7 @@ function draw() {
 
   rect(
     583 - (20 * flyingCupcakeBoxScale) / 2,
-    145 - (20 * flyingCupcakeBoxScale) / 2,
+    261 - (20 * flyingCupcakeBoxScale) / 2,
     20 * flyingCupcakeBoxScale,
     20 * flyingCupcakeBoxScale
   );

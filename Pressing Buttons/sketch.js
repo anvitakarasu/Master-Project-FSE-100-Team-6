@@ -18,7 +18,7 @@ let btn14;
 let pressedA = false;
 let pressedB = false;
 let pressedC = false; 
-let pressedD = false; 
+let pressedD = false;
 let pressedE = false;
 let pressedF = false; 
 let pressedG = false;
@@ -42,27 +42,29 @@ let gameWon = false;
 let round = 1; 
 let nextRoundBtn; 
 let thirdRoundBtn; 
-
 let tryAgainBtn; 
+let backBtn;
 
 function setup() { 
   createCanvas(windowWidth, windowHeight);
   
   btn1 = createButton('Press A');
-  btn1.position(60,200);
-  btn1.size(150,50);
+  btn1.position(60, 200);
+  btn1.size(150, 50);
   btn1.style('font-family', 'Courier New');
   btn1.style('font-size', '18px');
-  btn1.style('background-color', '#FFd700')
+  btn1.style('background-color', '#FFd700');
+
   btn2 = createButton('Press B');
   btn2.position(220, 200);
-  btn2.size(150,50);
+  btn2.size(150, 50);
   btn2.style('font-family', 'Courier New');
-  btn2.style('font-size','18px');
-  btn2.style('background-color', '#FFd700')
+  btn2.style('font-size', '18px');
+  btn2.style('background-color', '#FFd700');
+
   btn3 = createButton('Press C');
-  btn3.position(380,200);
-  btn3.size(150,50);
+  btn3.position(380, 200);
+  btn3.size(150, 50);
   btn3.style('font-family', 'Courier New');
   btn3.style('font-size', '18px');
   btn3.style('background-color', '#FFd700');
@@ -74,6 +76,7 @@ function setup() {
   btn4.style('font-size', '18px');
   btn4.style('background-color', '#FFd700');
   btn4.hide();
+
   btn5 = createButton('Press E');
   btn5.position(220, 140);
   btn5.size(150, 50);
@@ -81,6 +84,7 @@ function setup() {
   btn5.style('font-size', '18px');
   btn5.style('background-color', '#FFd700');
   btn5.hide();
+
   btn6 = createButton('Press F'); 
   btn6.position(380, 140); 
   btn6.size(150, 50);
@@ -88,6 +92,7 @@ function setup() {
   btn6.style('font-size', '18px');
   btn6.style('background-color', '#FFd700');
   btn6.hide();
+
   btn7 = createButton('Press G');
   btn7.position(160, 200);
   btn7.size(150, 50);
@@ -95,6 +100,7 @@ function setup() {
   btn7.style('font-size', '18px');
   btn7.style('background-color', '#FFd700');
   btn7.hide();
+
   btn8 = createButton('Press H');
   btn8.position(320, 200);
   btn8.size(150, 50);
@@ -110,6 +116,7 @@ function setup() {
   btn9.style('font-size', '18px');
   btn9.style('background-color', '#ffd700');
   btn9.hide(); 
+
   btn10 = createButton('Press J');
   btn10.position(220, 140);
   btn10.size(150, 50);
@@ -117,6 +124,7 @@ function setup() {
   btn10.style('font-size', '18px');
   btn10.style('background-color', '#ffd700');
   btn10.hide(); 
+
   btn11 = createButton('Press K');
   btn11.position(380, 140);
   btn11.size(150, 50);
@@ -124,6 +132,7 @@ function setup() {
   btn11.style('font-size', '18px');
   btn11.style('background-color', '#ffd700');
   btn11.hide(); 
+
   btn12 = createButton('Press L');
   btn12.position(60, 200);
   btn12.size(150, 50);
@@ -131,6 +140,7 @@ function setup() {
   btn12.style('font-size', '18px');
   btn12.style('background-color', '#ffd700');
   btn12.hide(); 
+
   btn13 = createButton('Press M');
   btn13.position(220, 200);
   btn13.size(150, 50);
@@ -138,6 +148,7 @@ function setup() {
   btn13.style('font-size', '18px');
   btn13.style('background-color', '#ffd700');
   btn13.hide(); 
+
   btn14 = createButton('Press N');
   btn14.position(380, 200);
   btn14.size(150, 50);
@@ -145,7 +156,6 @@ function setup() {
   btn14.style('font-size', '18px');
   btn14.style('background-color', '#ffd700');
   btn14.hide(); 
-  
   
   nextRoundBtn = createButton("Next Round");
   nextRoundBtn.position(200, 350);
@@ -167,17 +177,32 @@ function setup() {
   thirdRoundBtn.style('font-size', '18px');
   thirdRoundBtn.mousePressed(startRound3);
   thirdRoundBtn.hide(); 
-  
+
+  // Aesthetic rounded arrow button that goes to the homepage
+  backBtn = createButton("←");
+  backBtn.position(20, 20);
+  backBtn.size(45, 45);
+  backBtn.style('font-family', 'Courier New');
+  backBtn.style('font-size', '20px');
+  backBtn.style('font-weight', 'bold');
+  backBtn.style('border-radius', '50%');
+  backBtn.style('border', 'none');
+  backBtn.style('background-color', '#ffffff');
+  backBtn.style('box-shadow', '0 4px 8px rgba(0, 0, 0, 0.15)');
+  backBtn.style('cursor', 'pointer');
+  backBtn.mousePressed(goToHomepage);
+}
+
+function goToHomepage() {
+  window.location.href = "../(a)Home Page/index.html";
 }
 
 function draw() {
   if (round === 1) {
     playRound1();
-    
   } 
   else if (round === 2) {
     playRound2();
-    
   } 
   else if (round === 3) {
     playRound3();
@@ -220,8 +245,6 @@ function playRound1() {
   else {
     text("Round 1 - Time remaining: " + nf(timeRemaining, 1, 0), width / 2, 50);
   }
-
-  
 }
 
 function startRound2() { 
@@ -231,6 +254,7 @@ function startRound2() {
   btn2.hide();
   btn3.hide(); 
   nextRoundBtn.hide(); 
+  tryAgainBtn.hide();
   
   btn4.show();
   btn5.show();
@@ -238,11 +262,10 @@ function startRound2() {
   btn7.show();
   btn8.show(); 
 
-  gameWon = false;
-  gameOver = false;
-  timeRemaining = 7; 
+  restartCurrentRound();
 }
-function playRound2 () {
+
+function playRound2() {
   background(135, 206, 235); 
   
   if ((!gameOver) && (!gameWon)) {
@@ -261,8 +284,6 @@ function playRound2 () {
   textStyle(NORMAL);
   textSize(28);
   
-
-  
   if (pressedD && pressedE && pressedF && pressedG && pressedH && !gameOver) {
     gameWon = true; 
     thirdRoundBtn.show();
@@ -271,7 +292,6 @@ function playRound2 () {
   if (gameOver && !gameWon) {
     fill(255, 80, 80);
     text("Round 2 Time's up! You lose!", width / 2, 50);
-     
   } 
   else if (gameWon) { 
     fill(0, 140, 0);
@@ -281,7 +301,6 @@ function playRound2 () {
   else {
     text("Round 2 - Time remaining: " + nf(timeRemaining, 1, 0), width / 2, 80);
   }
-  
 }
 
 function startRound3() {
@@ -293,6 +312,7 @@ function startRound3() {
   btn7.hide();
   btn8.hide();
   thirdRoundBtn.hide();
+  tryAgainBtn.hide();
 
   btn9.show();
   btn10.show();
@@ -301,11 +321,9 @@ function startRound3() {
   btn13.show();
   btn14.show(); 
 
-  gameWon = false;
-  gameOver = false;
-  timeRemaining = 5; 
-  
+  restartCurrentRound();
 }
+
 function playRound3() {
   background(136, 206, 235);
 
@@ -332,7 +350,6 @@ function playRound3() {
   if (gameOver && !gameWon) {
     fill(255, 80, 80);
     text("Round 3 Time's up! You lose!", width / 2, 50);
-     
   } 
   else if (gameWon) {
     triggerStars(); 
@@ -363,7 +380,7 @@ function keyPressed() {
       pressedC = true;
     }
   }
- else if ((round === 2) && (!gameOver)) {
+  else if ((round === 2) && (!gameOver)) {
     if ((key === 'D') || (key === 'd')) {
       changeColorOfBtn4();
       btn4.html('Amazing job!');
@@ -473,9 +490,9 @@ function restartCurrentRound() {
     pressedB = false;
     pressedC = false;
 
-    btn1.html("Press 'A'");
-    btn2.html("Press 'B'");
-    btn3.html("Press 'C'");
+    btn1.html("Press A");
+    btn2.html("Press B");
+    btn3.html("Press C");
     btn1.style('background-color', '#FFd700');
     btn2.style('background-color', '#FFd700');
     btn3.style('background-color', '#FFd700');
@@ -488,20 +505,20 @@ function restartCurrentRound() {
     pressedF = false;
     pressedG = false;
     pressedH = false; 
-    btn4.html("Press 'D'");
-    btn5.html("Press 'E'");
-    btn6.html("Press 'F'");
-    btn7.html("Press 'G'");
-    btn8.html("Press 'H'");
+
+    btn4.html("Press D");
+    btn5.html("Press E");
+    btn6.html("Press F");
+    btn7.html("Press G");
+    btn8.html("Press H");
     btn4.style('background-color', '#FFd700');
     btn5.style('background-color', '#FFd700');
     btn6.style('background-color', '#FFd700');
     btn7.style('background-color', '#FFd700');
     btn8.style('background-color', '#FFd700');
-    
   }
   else if (round === 3) {
-    timeRemaining = 6; 
+    timeRemaining = 5; 
 
     pressedI = false;
     pressedJ = false;
@@ -509,15 +526,19 @@ function restartCurrentRound() {
     pressedL = false;
     pressedM = false;
     pressedN = false;
-    btn9.html("Press 'I'");
-    btn10.html()
+
+    btn9.html("Press I");
+    btn10.html("Press J");
+    btn11.html("Press K");
+    btn12.html("Press L");
+    btn13.html("Press M");
+    btn14.html("Press N");
     btn9.style('background-color', '#FFd700');
     btn10.style('background-color', '#FFd700');
     btn11.style('background-color', '#FFd700');
     btn12.style('background-color', '#FFd700');
     btn13.style('background-color', '#FFd700');
     btn14.style('background-color', '#FFd700');
-    
   }
 }
 
@@ -554,9 +575,9 @@ function triggerStars() {
     let u = goldStars[k];
     u.x += u.vx;
     u.y += u.vy;
-    u.alpha -= -3;
+    u.alpha -= 3;
 
-    fill(255, 215, 0);
+    fill(255, 215, 0, u.alpha);
     noStroke(); 
     ellipse(u.x, u.y, u.size, u.size); 
 
@@ -581,7 +602,7 @@ function triggerStars() {
       y: random(height),
       vx: random(-1, 0),
       vy: random(-1, 2),
-      size: random(2,9),
+      size: random(2, 9),
       alpha: 200
     });
   }
@@ -593,63 +614,21 @@ function triggerStars() {
       vy: random(-1, 3),
       size: random(2, 7),
       alpha: 200
-    })
+    });
   }
 }
 
-function changeColorOfBtn1() {
-  btn1.style('background-color', '#00ff00');
-}
-
-function changeColorOfBtn2() {
-  btn2.style('background-color', '#00ff00');
-}
-
-function changeColorOfBtn3() {
-  btn3.style('background-color', '#00ff00');
-}
-
-function changeColorOfBtn4() {
-  btn4.style('background-color', '#00ff00');
-}
-
-function changeColorOfBtn5() {
-  btn5.style('background-color', '#00ff00');
-}
-
-function changeColorOfBtn6() {
-  btn6.style('background-color', '#00ff00');
-} 
-
-function changeColorOfBtn7() {
-  btn7.style('background-color', '#00ff00');
-}
-
-function changeColorOfBtn8() {
-  btn8.style('background-color', '#00ff00');
-}
-
-function changeColorOfBtn9() {
-  btn9.style('background-color', '#00ff00');
-}
-
-function changeColorOfBtn10() {
-  btn10.style('background-color', '#00ff00');
-}
-
-function changeColorOfBtn11() {
-  btn11.style('background-color', '#00ff00');
-}
-
-function changeColorOfBtn12() {
-  btn12.style('background-color', '#00ff00');
-}
-
-function changeColorOfBtn13() {
-  btn13.style('background-color', '#00ff00');
-}
-
-function changeColorOfBtn14() {
-  btn14.style('background-color', '#00ff00');
-}
-
+function changeColorOfBtn1() { btn1.style('background-color', '#00ff00'); }
+function changeColorOfBtn2() { btn2.style('background-color', '#00ff00'); }
+function changeColorOfBtn3() { btn3.style('background-color', '#00ff00'); }
+function changeColorOfBtn4() { btn4.style('background-color', '#00ff00'); }
+function changeColorOfBtn5() { btn5.style('background-color', '#00ff00'); }
+function changeColorOfBtn6() { btn6.style('background-color', '#00ff00'); } 
+function changeColorOfBtn7() { btn7.style('background-color', '#00ff00'); }
+function changeColorOfBtn8() { btn8.style('background-color', '#00ff00'); }
+function changeColorOfBtn9() { btn9.style('background-color', '#00ff00'); }
+function changeColorOfBtn10() { btn10.style('background-color', '#00ff00'); }
+function changeColorOfBtn11() { btn11.style('background-color', '#00ff00'); }
+function changeColorOfBtn12() { btn12.style('background-color', '#00ff00'); }
+function changeColorOfBtn13() { btn13.style('background-color', '#00ff00'); }
+function changeColorOfBtn14() { btn14.style('background-color', '#00ff00'); }
