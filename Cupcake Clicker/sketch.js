@@ -6,7 +6,7 @@ const BASE_W = 640;
 const BASE_H = 360;
 
 // Score Board variables
-let clickPoints = 0;
+let clickPoints = 2000;
 let clickTime = -1000;
 
 // Point Multiplier Variables
