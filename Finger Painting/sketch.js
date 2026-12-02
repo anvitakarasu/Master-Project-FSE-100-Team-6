@@ -1,8 +1,10 @@
 let starPoints = [];
+let starCheckpoints = []; // Invisible checkpoints along the star's perimeter
 let userPath = [];
 let isTracingCorrect = true;
 let accuracyTolerance = 30; 
 let backBtnSize = 50;
+let accuracyScore = 0;
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -19,6 +21,7 @@ function draw() {
   drawHeader();
   drawStarOutline();
   drawUserTrace();
+  drawAccuracyHUD();
   drawBackButton();
 
   if (mouseIsPressed) {
@@ -44,6 +47,26 @@ function generateStarPoints(x, y, numPoints, outerRadius, innerRadius) {
     sx = x + cos(a + halfAngle) * innerRadius;
     sy = y + sin(a + halfAngle) * innerRadius;
     starPoints.push(createVector(sx, sy));
+  }
+
+  generateStarCheckpoints();
+}
+
+// Create 50 evenly spaced checkpoints around the star to measure completion
+function generateStarCheckpoints() {
+  starCheckpoints = [];
+  let stepsPerSegment = 5; // 10 segments * 5 steps = 50 checkpoints
+
+  for (let i = 0; i < starPoints.length; i++) {
+    let p1 = starPoints[i];
+    let p2 = starPoints[(i + 1) % starPoints.length];
+
+    for (let s = 0; s < stepsPerSegment; s++) {
+      let t = s / stepsPerSegment;
+      let cx = lerp(p1.x, p2.x, t);
+      let cy = lerp(p1.y, p2.y, t);
+      starCheckpoints.push({ x: cx, y: cy, hit: false });
+    }
   }
 }
 
@@ -79,6 +102,33 @@ function processPointerMove(px, py) {
   if (!isSegmentCorrect) {
     isTracingCorrect = false;
   }
+
+  // Mark nearby checkpoints as covered
+  for (let cp of starCheckpoints) {
+    if (!cp.hit && dist(px, py, cp.x, cp.y) <= accuracyTolerance) {
+      cp.hit = true;
+    }
+  }
+
+  calculateAccuracy();
+}
+
+function calculateAccuracy() {
+  if (userPath.length === 0) {
+    accuracyScore = 0;
+    return;
+  }
+
+  // 1. Precision: Ratio of green points to total points drawn
+  let greenCount = userPath.filter(pt => pt.correct).length;
+  let precisionRatio = greenCount / userPath.length;
+
+  // 2. Completion: Ratio of star checkpoints covered
+  let hitCount = starCheckpoints.filter(cp => cp.hit).length;
+  let completionRatio = hitCount / starCheckpoints.length;
+
+  // Combine both ratios into a final percentage
+  accuracyScore = round(precisionRatio * completionRatio * 100);
 }
 
 function getMinDistanceToStar(point) {
@@ -131,6 +181,33 @@ function drawUserTrace() {
   pop();
 }
 
+function drawAccuracyHUD() {
+  push();
+  textAlign(CENTER, CENTER);
+  
+  // Display live percentage below the star
+  textSize(28);
+  textStyle(BOLD);
+  fill(0);
+  text("Accuracy: " + accuracyScore + "%", width / 2, height / 2 + 210);
+
+  // Show encouraging feedback rating once the user finishes lifting their finger/mouse
+  if (!mouseIsPressed && userPath.length > 10) {
+    textSize(20);
+    if (accuracyScore >= 85) {
+      fill(27, 130, 62);
+      text("Amazing Star! 🌟", width / 2, height / 2 + 245);
+    } else if (accuracyScore >= 50) {
+      fill(180, 110, 0);
+      text("Good Try! Keep Practicing!", width / 2, height / 2 + 245);
+    } else {
+      fill(192, 57, 43);
+      text("Trace closer to the entire gray star!", width / 2, height / 2 + 245);
+    }
+  }
+  pop();
+}
+
 function drawHeader() {
   push();
   textAlign(CENTER, CENTER);
@@ -167,10 +244,19 @@ function drawBackButton() {
   pop();
 }
 
-
 function mousePressed() {
   if (mouseX > 20 && mouseX < 20 + backBtnSize && mouseY > 20 && mouseY < 20 + backBtnSize) {
     window.location.href = "../(a)Home Page/index.html";
     return;
+  }
+
+  // Reset trace and checkpoints when starting a new attempt
+  if (mouseY > 100) {
+    userPath = [];
+    isTracingCorrect = true;
+    accuracyScore = 0;
+    for (let cp of starCheckpoints) {
+      cp.hit = false;
+    }
   }
 }
